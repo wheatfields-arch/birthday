@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>生日快乐 🎂</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #fce4ec 0%, #fff0f5 20%, #fce4ec 40%, #f8e8f0 60%, #fce4ec 80%, #ffecf0 100%);
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ===== 浮动装饰元素 ===== */
+  .floating {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .floating-heart {
+    font-size: 20px;
+    animation: floatHeart linear infinite;
+    opacity: 0.5;
+  }
+  .floating-heart:nth-child(1) { left: 5%; animation-duration: 8s; animation-delay: 0s; font-size: 18px; }
+  .floating-heart:nth-child(2) { left: 15%; animation-duration: 10s; animation-delay: 1s; font-size: 14px; }
+  .floating-heart:nth-child(3) { left: 25%; animation-duration: 9s; animation-delay: 2s; font-size: 22px; }
+  .floating-heart:nth-child(4) { left: 38%; animation-duration: 11s; animation-delay: 0.5s; font-size: 16px; }
+  .floating-heart:nth-child(5) { left: 50%; animation-duration: 8.5s; animation-delay: 3s; font-size: 20px; }
+  .floating-heart:nth-child(6) { left: 62%; animation-duration: 9.5s; animation-delay: 1.5s; font-size: 15px; }
+  .floating-heart:nth-child(7) { left: 72%; animation-duration: 10.5s; animation-delay: 2.5s; font-size: 18px; }
+  .floating-heart:nth-child(8) { left: 85%; animation-duration: 8s; animation-delay: 0.8s; font-size: 16px; }
+  .floating-heart:nth-child(9) { left: 92%; animation-duration: 9s; animation-delay: 3.5s; font-size: 14px; }
+  .floating-heart:nth-child(10) { left: 45%; animation-duration: 12s; animation-delay: 4s; font-size: 12px; }
+  .floating-heart:nth-child(11) { left: 10%; animation-duration: 7s; animation-delay: 5s; font-size: 10px; }
+  .floating-heart:nth-child(12) { left: 75%; animation-duration: 8s; animation-delay: 6s; font-size: 11px; }
+  .floating-heart:nth-child(13) { left: 55%; animation-duration: 10s; animation-delay: 7s; font-size: 9px; }
+  .floating-heart:nth-child(14) { left: 30%; animation-duration: 9s; animation-delay: 8s; font-size: 13px; }
+  .floating-heart:nth-child(15) { left: 95%; animation-duration: 7.5s; animation-delay: 5.5s; font-size: 10px; }
+
+  @keyframes floatHeart {
+    0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+  }
+
+  /* ===== 星星闪烁 ===== */
+  .star-field {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: #ffb6c1;
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+    opacity: 0.3;
+  }
+  .star::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 20px; height: 20px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255,182,193,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .star:nth-child(1) { top: 8%; left: 10%; animation-duration: 2.5s; animation-delay: 0s; }
+  .star:nth-child(2) { top: 15%; left: 80%; animation-duration: 3s; animation-delay: 0.5s; }
+  .star:nth-child(3) { top: 5%; left: 55%; animation-duration: 2s; animation-delay: 1s; }
+  .star:nth-child(4) { top: 25%; left: 20%; animation-duration: 2.8s; animation-delay: 0.3s; }
+  .star:nth-child(5) { top: 18%; left: 70%; animation-duration: 3.2s; animation-delay: 0.8s; }
+  .star:nth-child(6) { top: 10%; left: 40%; animation-duration: 2.2s; animation-delay: 1.2s; }
+  .star:nth-child(7) { top: 30%; left: 90%; animation-duration: 2.6s; animation-delay: 0.6s; }
+  .star:nth-child(8) { top: 3%; left: 30%; animation-duration: 3.5s; animation-delay: 1.5s; }
+  .star:nth-child(9) { top: 22%; left: 5%; animation-duration: 2.3s; animation-delay: 0.2s; }
+  .star:nth-child(10) { top: 28%; left: 65%; animation-duration: 2.9s; animation-delay: 1.8s; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 0.8; transform: scale(1.2); }
+  }
+
+  /* ===== 主卡片 ===== */
+  .card {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 32px;
+    padding: 40px 24px 48px;
+    box-shadow: 
+      0 8px 40px rgba(255, 105, 135, 0.15),
+      0 2px 12px rgba(255, 105, 135, 0.08);
+    text-align: center;
+    margin: 60px auto;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+  }
+
+  /* ===== 蛋糕装饰（纯 CSS） ===== */
+  .cake-area {
+    position: relative;
+    margin-bottom: 28px;
+    height: 100px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .cake {
+    position: relative;
+    width: 120px;
+    height: 60px;
+    animation: cakeBob 2s ease-in-out infinite;
+  }
+  .cake-base {
+    width: 120px;
+    height: 34px;
+    background: linear-gradient(135deg, #ff9eb5, #ff7a9e);
+    border-radius: 6px 6px 14px 14px;
+    position: absolute;
+    bottom: 0;
+    box-shadow: 0 4px 12px rgba(255, 122, 158, 0.3);
+  }
+  .cake-top {
+    width: 100px;
+    height: 28px;
+    background: linear-gradient(135deg, #ffb6c9, #ff8fab);
+    border-radius: 14px 14px 4px 4px;
+    position: absolute;
+    bottom: 28px;
+    left: 10px;
+    box-shadow: 0 -2px 8px rgba(255, 143, 171, 0.2);
+  }
+  .cake-frosting {
+    position: absolute;
+    bottom: 52px;
+    left: 10px;
+    width: 100px;
+    height: 8px;
+    background: radial-gradient(ellipse at 20% 50%, #fff5f7 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, #fff5f7 0%, transparent 50%);
+    border-radius: 50%;
+  }
+  .candle {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 22px;
+    background: linear-gradient(180deg, #ffd700, #ffb347);
+    border-radius: 3px 3px 1px 1px;
+  }
+  .flame {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 16px;
+    background: radial-gradient(ellipse at 50% 100%, #ff8c00 0%, #ffd700 40%, #fff8dc 80%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flameFlicker 0.5s ease-in-out infinite alternate;
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.4), 0 0 32px rgba(255, 165, 0, 0.2);
+  }
+  .flame-glow {
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: glowPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes flameFlicker {
+    0% { transform: translateX(-50%) scaleY(1) scaleX(1); }
+    25% { transform: translateX(-50%) scaleY(1.1) scaleX(0.9); }
+    50% { transform: translateX(-50%) scaleY(0.95) scaleX(1.05); }
+    75% { transform: translateX(-50%) scaleY(1.05) scaleX(0.95); }
+    100% { transform: translateX(-50%) scaleY(1) scaleX(1); }
+  }
+  @keyframes cakeBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes glowPulse {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.6; }
+    50% { transform: translateX(-50%) scale(1.2); opacity: 1; }
+  }
+
+  /* ===== 装饰小点心 ===== */
+  .deco-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .deco-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    animation: dotBounce 1.2s ease-in-out infinite;
+  }
+  .deco-dot:nth-child(1) { background: #ff9eb5; animation-delay: 0s; }
+  .deco-dot:nth-child(2) { background: #ffd700; animation-delay: 0.15s; }
+  .deco-dot:nth-child(3) { background: #98d8c8; animation-delay: 0.3s; }
+  .deco-dot:nth-child(4) { background: #c084fc; animation-delay: 0.45s; }
+  .deco-dot:nth-child(5) { background: #67e8f9; animation-delay: 0.6s; }
+
+  @keyframes dotBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ===== 标题 ===== */
+  .greeting {
+    font-size: 36px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #f4729e, #ec4899, #db2777);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+    animation: textShine 2s ease-in-out infinite;
+  }
+  @keyframes textShine {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.15); }
+  }
+
+  .sub-greeting {
+    font-size: 16px;
+    color: #f4729e;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+  }
+
+  /* ===== 分隔线 ===== */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+    opacity: 0.6;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #f9a8c8, transparent);
+  }
+  .divider-icon { font-size: 14px; }
+
+  /* ===== 祝福语 ===== */
+  .message {
+    color: #6b4a5a;
+    font-size: 15px;
+    line-height: 1.8;
+    letter-spacing: 1px;
+    margin: 8px 0 16px;
+    padding: 0 8px;
+  }
+  .message p {
+    margin-bottom: 6px;
+  }
+
+  /* ===== 气球 ===== */
+  .balloons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0 10px;
+  }
+  .balloon {
+    width: 36px;
+    height: 44px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    position: relative;
+    animation: balloonSway 3s ease-in-out infinite;
+  }
+  .balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 10px;
+    background: rgba(100, 100, 100, 0.3);
+  }
+  .balloon::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-30deg);
+    width: 6px;
+    height: 6px;
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+  }
+  .balloon:nth-child(1) {
+    background: linear-gradient(135deg, #fca5a5, #f87171);
+    animation-delay: 0s;
+  }
+  .balloon:nth-child(1)::before { background: #f87171; }
+  .balloon:nth-child(2) {
+    background: linear-gradient(135deg, #fdba74, #fb923c);
+    animation-delay: 0.4s;
+  }
+  .balloon:nth-child(2)::before { background: #fb923c; }
+  .balloon:nth-child(3) {
+    background: linear-gradient(135deg, #f9a8d4, #f472b6);
+    animation-delay: 0.8s;
+  }
+  .balloon:nth-child(3)::before { background: #f472b6; }
+  .balloon:nth-child(4) {
+    background: linear-gradient(135deg, #a5f3fc, #60d5e5);
+    animation-delay: 1.2s;
+  }
+  .balloon:nth-child(4)::before { background: #60d5e5; }
+  .balloon:nth-child(5) {
+    background: linear-gradient(135deg, #c4b5fd, #a78bfa);
+    animation-delay: 1.6s;
+  }
+  .balloon:nth-child(5)::before { background: #a78bfa; }
+
+  @keyframes balloonSway {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    25% { transform: translateY(-6px) rotate(1deg); }
+    50% { transform: translateY(-3px) rotate(3deg); }
+    75% { transform: translateY(-8px) rotate(-1deg); }
+  }
+
+  /* ===== 按钮 ===== */
+  .btn-wrap {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #f472b6, #ec4899);
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(236, 72, 153, 0.3);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 10px rgba(236, 72, 153, 0.2);
+  }
+  .btn-hint {
+    font-size: 12px;
+    color: #b88898;
+    letter-spacing: 1px;
+  }
+
+  /* ===== 爱心雨（点击效果） ===== */
+  .heart-rain {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    top: 0; left: 0; right: 0; bottom: 0;
+    overflow: hidden;
+  }
+  .heart-particle {
+    position: absolute;
+    font-size: 20px;
+    animation: heartRain 1.8s ease-out forwards;
+    pointer-events: none;
+  }
+  @keyframes heartRain {
+    0% { 
+      opacity: 1; 
+      transform: translateY(0) rotate(0deg) scale(0.5); 
+    }
+    50% {
+      opacity: 0.8;
+      transform: translateY(-120px) rotate(180deg) scale(1.3);
+    }
+    100% { 
+      opacity: 0; 
+      transform: translateY(-250px) rotate(360deg) scale(0.3);
+    }
+  }
+
+  /* ===== 彩带 ===== */
+  .confetti-container {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99;
+    top: 0; left: 0; right: 0; bottom: 0;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    border-radius: 2px;
+    animation: confettiFall 3s ease-out forwards;
+  }
+  @keyframes confettiFall {
+    0% { 
+      transform: translateY(0) rotate(0deg); 
+      opacity: 1; 
+    }
+    80% {
+      opacity: 0.8;
+    }
+    100% { 
+      transform: translateY(100vh) rotate(720deg); 
+      opacity: 0; 
+    }
+  }
+
+  /* ===== 页脚 ===== */
+  .footer {
+    margin-top: 28px;
+    font-size: 12px;
+    color: #c4a0b0;
+    letter-spacing: 1px;
+  }
+
+  /* ===== 祝福弹窗 ===== */
+  .blessing-popup {
+    position: fixed;
+    z-index: 200;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    padding: 14px 20px;
+    box-shadow: 0 6px 28px rgba(244, 114, 182, 0.2), 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    font-size: 15px;
+    color: #6b4a5a;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    text-align: center;
+    pointer-events: auto;
+    cursor: pointer;
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    transition: transform 0.2s, opacity 0.3s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    max-width: 200px;
+    min-width: 100px;
+  }
+  .blessing-popup:active {
+    transform: scale(0.92) !important;
+  }
+  .blessing-popup.dismissing {
+    animation: popOut 0.3s ease-in forwards;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0) rotate(-8deg); opacity: 0; }
+    60% { transform: scale(1.15) rotate(2deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  @keyframes popOut {
+    0% { transform: scale(1) rotate(0deg); opacity: 1; }
+    100% { transform: scale(0.3) rotate(20deg); opacity: 0; }
+  }
+
+  /* ===== 弹窗计数 ===== */
+  .popup-counter {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 300;
+    background: rgba(244, 114, 182, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: #db2777;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .popup-counter.show {
+
+</style>
+</head>
+<body>
+
+<!-- 星星背景 -->
+<div class="star-field" id="starField"></div>
+
+<!-- 浮动爱心 -->
+<div id="floatingHearts"></div>
+
+<!-- 彩带容器 -->
+<div class="confetti-container" id="confettiContainer"></div>
+<!-- 爱心雨容器 -->
+<div class="heart-rain" id="heartRainContainer"></div>
+
+<!-- 弹窗计数 -->
+<div class="popup-counter" id="popupCounter">💕 收到 0 条祝福</div>
+
+<!-- 主卡片 -->
+<div class="card">
+  
+  <!-- 蛋糕 -->
+  <div class="cake-area">
+    <div class="cake">
+      <div class="cake-top"></div>
+      <div class="cake-frosting"></div>
+      <div class="cake-base"></div>
+      <div class="candle"></div>
+      <div class="flame-glow"></div>
+      <div class="flame"></div>
+    </div>
+  </div>
+
+  <!-- 装饰小圆点 -->
+  <div class="deco-dots">
+    <div class="deco-dot"></div>
+    <div class="deco-dot"></div>
+    <div class="deco-dot"></div>
+    <div class="deco-dot"></div>
+    <div class="deco-dot"></div>
+  </div>
+
+  <!-- 标题 -->
+  <div class="greeting">🎂 生日快乐 🎂</div>
+  <div class="sub-greeting">✨ HAPPY BIRTHDAY ✨</div>
+
+  <div class="divider">
+    <span class="divider-line"></span>
+    <span class="divider-icon">💗</span>
+    <span class="divider-line"></span>
+  </div>
+
+  <!-- 祝福语 -->
+  <div class="message">
+    <p>🌟 今天是属于你的特别日子 🌟</p>
+    <p>愿你的每一天都像今天一样</p>
+    <p>被爱包围，被幸福填满 ✨</p>
+    <p>愿你永远健康、美丽、快乐</p>
+    <p>做最闪耀的那颗星 💫</p>
+    <p style="margin-top:12px; color:#f472b6; font-weight:600;">
+      生日快乐！🎉🎉🎉
+    </p>
+  </div>
+
+  <div class="divider">
+    <span class="divider-line"></span>
+    <span class="divider-icon">🎀</span>
+    <span class="divider-line"></span>
+  </div>
+
+  <!-- 气球 -->
+  <div class="balloons">
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+  </div>
+
+  <!-- 按钮 -->
+  <div class="btn-wrap">
+    <button class="btn" id="celebrateBtn">
+      <span>🎉</span> 点我庆祝 <span>🎉</span>
+    </button>
+    <span class="btn-hint">💕 轻点按钮，绽放惊喜 💕</span>
+  </div>
+
+  <div class="footer">💗 生日快乐，愿你被世界温柔以待 💗</div>
+</div>
+
+<script>
+// ===== 生成星星 =====
+(function initStars() {
+  const container = document.getElementById('starField');
+  for (let i = 0; i < 30; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const top = Math.random() * 40;
+    const left = Math.random() * 100;
+    const size = 4 + Math.random() * 6;
+    const dur = 2 + Math.random() * 2.5;
+    const delay = Math.random() * 3;
+    star.style.cssText = `
+      top: ${top}%;
+      left: ${left}%;
+      width: ${size}px;
+      height: ${size}px;
+      animation-duration: ${dur}s;
+      animation-delay: ${delay}s;
+    `;
+    container.appendChild(star);
+  }
+})();
+
+// ===== 生成浮动爱心 =====
+(function initHearts() {
+  const container = document.getElementById('floatingHearts');
+  const emojis = ['💕', '💗', '💖', '✨', '🌸', '🦋', '💝', '🌷', '⭐'];
+  for (let i = 0; i < 50; i++) {
+    const el = document.createElement('div');
+    el.className = 'floating floating-heart';
+    const left = Math.random() * 100;
+    const size = 8 + Math.random() * 14;
+    const dur = 7 + Math.random() * 6;
+    const delay = Math.random() * 8;
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.cssText = `
+      left: ${left}%;
+      font-size: ${size}px;
+      animation-duration: ${dur}s;
+      animation-delay: ${delay}s;
+    `;
+    container.appendChild(el);
+  }
+})();
+
+// ===== 彩带效果 =====
+function fireConfetti() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#f472b6', '#fca5a5', '#fdba74', '#a5f3fc', '#c4b5fd', '#f9a8d4', '#fde047', '#86efac', '#67e8f9'];
+  const shapes = ['circle', 'square', 'triangle'];
+  for (let i = 0; i < 150; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const left = Math.random() * 100;
+    const delay = Math.random() * 0.8;
+    const dur = 2 + Math.random() * 1.5;
+    const size = 6 + Math.random() * 10;
+    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+    let extra = '';
+    if (shape === 'circle') extra = `border-radius: 50%;`;
+    if (shape === 'triangle') {
+      piece.style.borderLeft = `${size/2}px solid transparent`;
+      piece.style.borderRight = `${size/2}px solid transparent`;
+      piece.style.borderBottom = `${size}px solid ${color}`;
+      piece.style.width = '0';
+      piece.style.height = '0';
+      piece.style.background = 'none';
+    } else {
+      extra += `background: ${color};`;
+    }
+    piece.style.cssText += `
+      left: ${left}%;
+      width: ${shape === 'triangle' ? '0' : size + 'px'};
+      height: ${shape === 'triangle' ? '0' : size + 'px'};
+      animation-duration: ${dur}s;
+      animation-delay: ${delay}s;
+      ${extra}
+      border-radius: ${shape === 'circle' ? '50%' : '2px'};
+    `;
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), (dur + delay) * 1000 + 100);
+  }
+}
+
+// ===== 爱心雨效果 =====
+function fireHearts() {
+  const container = document.getElementById('heartRainContainer');
+  const emojis = ['💕', '💗', '💖', '❤️', '💝', '✨', '🌸', '🦋'];
+  for (let i = 0; i < 50; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart-particle';
+    const left = 5 + Math.random() * 90;
+    const delay = Math.random() * 0.6;
+    const dur = 1.2 + Math.random() * 0.8;
+    const size = 16 + Math.random() * 18;
+    const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+    heart.textContent = emoji;
+    heart.style.cssText = `
+      left: ${left}%;
+      font-size: ${size}px;
+      animation-duration: ${dur}s;
+      animation-delay: ${delay}s;
+    `;
+    container.appendChild(heart);
+    setTimeout(() => heart.remove(), (dur + delay) * 1000 + 100);
+  }
+}
+
+// ===== 祝福语弹窗 =====
+const blessings = [
+  { text: '愿你永远开心 💕', color: '#f472b6' },
+  { text: '你是最棒的 🌟', color: '#f59e0b' },
+  { text: '天天好心情 🌈', color: '#a78bfa' },
+  { text: '被世界温柔以待 🦋', color: '#60a5fa' },
+  { text: '所有愿望都实现 ✨', color: '#c084fc' },
+  { text: '永远十八岁 🎀', color: '#f472b6' },
+  { text: '笑口常开 😊', color: '#fb923c' },
+  { text: '每一天都闪闪发光 ⭐', color: '#fbbf24' },
+  { text: '好运常伴左右 🍀', color: '#60a5fa' },
+  { text: '做最快乐的自己 🎈', color: '#c084fc' },
+  { text: '幸福满满 💗', color: '#f472b6' },
+  { text: '越来越美 🌸', color: '#34d399' },
+  { text: '万事胜意 🧧', color: '#e8792b' },
+  { text: '岁岁常欢愉 🎂', color: '#38bdf8' },
+  { text: '前程似锦 🌺', color: '#c084fc' },
+  { text: '皮肤越来越好 ✨', color: '#f472b6' },
+  { text: '发量越来越多 💇‍♀️', color: '#fb923c' },
+  { text: '烦恼通通跑掉 🏃', color: '#c084fc' },
+  { text: '想吃就吃不胖 🍰', color: '#60a5fa' },
+  { text: '每天都睡个好觉 😴', color: '#c084fc' },
+  { text: '暴富暴美 💰', color: '#fbbf24' },
+  { text: '追的剧全都甜 🎬', color: '#f472b6' },
+  { text: '遇到的人都温柔 🌷', color: '#34d399' },
+  { text: '心里全是小星星 ⭐', color: '#38bdf8' },
+  { text: '今天你最耀眼 🌟', color: '#c084fc' },
+  { text: '要一直快乐呀 🎉', color: '#f472b6' },
+  { text: '可爱值爆表 🧸', color: '#f472b6' },
+  { text: '元气满满每一天 ☀️', color: '#fb923c' },
+  { text: '好运加倍 🍀', color: '#34d399' },
+  { text: '闪闪发光的人生 ✨', color: '#fbbf24' },
+  { text: '被宠爱着长大 💝', color: '#f472b6' },
+  { text: '想要的都会来 🎁', color: '#a78bfa' },
+  { text: '快乐超标 🎈', color: '#60a5fa' },
+  { text: '做自己的太阳 ☀️', color: '#fb923c' },
+  { text: '生活甜甜甜 🍭', color: '#f472b6' },
+  { text: '好运无限续杯 ☕', color: '#34d399' },
+  { text: '比昨天更优秀 📈', color: '#38bdf8' },
+  { text: '勇气满满 💪', color: '#c084fc' },
+  { text: '新的一岁更精彩 🎆', color: '#fbbf24' },
+  { text: '所有幸运都奔你而来 ✨', color: '#f472b6' },
+  { text: '眼里有光心中有爱 💖', color: '#60a5fa' },
+  { text: '每一天都是礼物 🎁', color: '#a78bfa' },
+  { text: '有人爱有事做有期待 📝', color: '#34d399' },
+  { text: '被幸福砸中 🎯', color: '#f472b6' },
+  { text: '笑到肚子疼 😂', color: '#fb923c' },
+  { text: '闺蜜一辈子 👭', color: '#f472b6' },
+  { text: '颜值巅峰永不过 ⭐', color: '#fbbf24' },
+  { text: '钱包鼓鼓 👜', color: '#34d399' },
+  { text: '运气爆棚 🎲', color: '#c084fc' },
+  { text: '好事连连 🎊', color: '#f472b6' },
+  { text: '全世界都爱你 🌍', color: '#60a5fa' },
+  { text: '明天比今天更好 🌅', color: '#38bdf8' },
+  { text: '许的愿望全实现 🌠', color: '#f472b6' },
+  { text: '你是最珍贵的宝藏 💎', color: '#fbbf24' },
+  { text: '保持可爱永远有趣 🧁', color: '#a78bfa' },
+  { text: '被好运追着跑 🏃‍♀️', color: '#34d399' },
+  { text: '幸福指数爆表 📊', color: '#f472b6' },
+  { text: '活成自己喜欢的模样 🌸', color: '#60a5fa' },
+];
+
+let activePopups = 0;
+const counterEl = document.getElementById('popupCounter');
+
+function updateCounter() {
+  if (activePopups > 0) {
+    counterEl.textContent = `💕 收到 ${activePopups} 条祝福`;
+    counterEl.classList.add('show');
+  } else {
+    counterEl.classList.remove('show');
+  }
+}
+
+function spawnBlessingPopup(index) {
+  if (index >= blessings.length) return;
+  
+  const b = blessings[index];
+  const popup = document.createElement('div');
+  popup.className = 'blessing-popup';
+  
+  // 随机位置（确保不超出屏幕）
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const pw = 120 + Math.random() * 80; // 大致宽度
+  const ph = 50 + Math.random() * 20;  // 大致高度
+  const left = Math.random() * (vw - pw - 20) + 10;
+  const top = Math.random() * (vh - ph - 20) + 10;
+  
+  // 轻微随机旋转
+  const rotate = (Math.random() - 0.5) * 8;
+  
+  popup.textContent = b.text;
+  popup.style.cssText = `
+    left: ${left}px;
+    top: ${top}px;
+    border-left: 3px solid ${b.color};
+    transform: rotate(${rotate}deg);
+    animation-delay: ${Math.random() * 0.1}s;
+  `;
+  
+  // 点击关闭
+  popup.addEventListener('click', function dismiss() {
+    this.classList.add('dismissing');
+    setTimeout(() => {
+      this.remove();
+      activePopups--;
+      updateCounter();
+    }, 300);
+  });
+  
+  document.body.appendChild(popup);
+  activePopups++;
+  updateCounter();
+  
+  // 新弹窗弹出时，给计数器一个小动画
+  counterEl.style.transform = 'scale(1.1)';
+  setTimeout(() => { counterEl.style.transform = ''; }, 200);
+  
+  // 自动消失（10秒后）
+  const autoDismiss = setTimeout(() => {
+    if (popup.parentNode) {
+      popup.classList.add('dismissing');
+      setTimeout(() => {
+        if (popup.parentNode) {
+          popup.remove();
+          activePopups--;
+          updateCounter();
+        }
+      }, 300);
+    }
+  }, 10000);
+  
+  // 如果用户提前点击，取消自动消失
+  popup.addEventListener('click', () => clearTimeout(autoDismiss), { once: true });
+  
+  // 下一条延迟出现
+  const delay = 40 + Math.random() * 80;
+  setTimeout(() => spawnBlessingPopup(index + 1), delay);
+}
+
+// ===== 批量弹出（开头爆发一波） =====
+function burstPopups(count) {
+  const cols = 4;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const marginX = vw * 0.04;
+  const marginY = vh * 0.03;
+  const rows = Math.ceil(count / cols);
+  const stepX = (vw - marginX * 2) / cols;
+  const stepY = (vh - marginY * 2) / Math.max(rows - 1, 1);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const i = r * cols + c;
+      if (i >= count || i >= blessings.length) break;
+      const b = blessings[i];
+      const popup = document.createElement('div');
+      popup.className = 'blessing-popup';
+      const baseX = marginX + c * stepX;
+      const baseY = marginY + r * stepY;
+      const left = baseX + (Math.random() - 0.5) * stepX * 0.5;
+      const top = baseY + (Math.random() - 0.5) * stepY * 0.5;
+      const rotate = (Math.random() - 0.5) * 12;
+      popup.textContent = b.text;
+      popup.style.cssText = `
+        left: ${left}px;
+        top: ${top}px;
+        border-left: 3px solid ${b.color};
+        transform: rotate(${rotate}deg);
+        animation-delay: ${(r * cols + c) * 0.03}s;
+      `;
+      popup.addEventListener('click', function dismiss() {
+        this.classList.add('dismissing');
+        setTimeout(() => {
+          this.remove();
+          activePopups--;
+          updateCounter();
+        }, 300);
+      });
+      document.body.appendChild(popup);
+      activePopups++;
+      const autoDismiss = setTimeout(() => {
+        if (popup.parentNode) {
+          popup.classList.add('dismissing');
+          setTimeout(() => {
+            if (popup.parentNode) {
+              popup.remove();
+              activePopups--;
+              updateCounter();
+            }
+          }, 300);
+        }
+      }, 10000);
+      popup.addEventListener('click', () => clearTimeout(autoDismiss), { once: true });
+    }
+  }
+  updateCounter();
+}
+
+// ===== 执行庆祝 =====
+function doCelebrate() {
+  fireConfetti();
+  fireHearts();
+
+  // 清除旧弹窗
+  document.querySelectorAll('.blessing-popup:not(.dismissing)').forEach(el => {
+    el.classList.add('dismissing');
+    setTimeout(() => { el.remove(); }, 300);
+  });
+  activePopups = 0;
+
+  // 爆发一波祝福弹窗
+  setTimeout(() => {
+    burstPopups(20);
+    setTimeout(() => spawnBlessingPopup(20), 200);
+  }, 300);
+}
+
+// ===== 庆祝按钮点击 =====
+document.getElementById('celebrateBtn').addEventListener('click', function(e) {
+  e.stopPropagation();
+  doCelebrate();
+  this.style.transform = 'scale(0.92)';
+  setTimeout(() => { this.style.transform = ''; }, 200);
+});
+
+
+// ===== 点击页面任意位置弹出祝福 =====
+let blessingIndex = 0;
+
+document.body.addEventListener('click', function(e) {
+  if (e.target.closest('#celebrateBtn')) return;
+  if (e.target.closest('.blessing-popup')) return;
+  
+  const b = blessings[blessingIndex % blessings.length];
+  blessingIndex++;
+  
+  const popup = document.createElement('div');
+  popup.className = 'blessing-popup';
+  
+  let x = e.clientX - 40 + (Math.random() - 0.5) * 60;
+  let y = e.clientY - 30 + (Math.random() - 0.5) * 40;
+  x = Math.max(5, Math.min(x, window.innerWidth - 155 - 5));
+  y = Math.max(5, Math.min(y, window.innerHeight - 55 - 5));
+  
+  const rotate = (Math.random() - 0.5) * 8;
+  
+  popup.textContent = b.text;
+  popup.style.cssText = `
+    left: ${x}px;
+    top: ${y}px;
+    border-left: 3px solid ${b.color};
+    transform: rotate(${rotate}deg);
+  `; 
+  popup.addEventListener('click', function dismiss(e) {
+    e.stopPropagation();
+    this.classList.add('dismissing');
+    setTimeout(() => {
+      this.remove();
+      activePopups--;
+      updateCounter();
+    }, 300);
+  });
+  
+  document.body.appendChild(popup);
+  activePopups++;
+  updateCounter();
+  
+  counterEl.style.transform = 'scale(1.1)';
+  setTimeout(() => { counterEl.style.transform = ''; }, 200);
+  
+  const autoDismiss = setTimeout(() => {
+    if (popup.parentNode) {
+      popup.classList.add('dismissing');
+      setTimeout(() => {
+        if (popup.parentNode) {
+          popup.remove();
+          activePopups--;
+          updateCounter();
+        }
+      }, 300);
+    }
+  }, 10000);
+  popup.addEventListener('click', () => clearTimeout(autoDismiss), { once: true });
+});
+
+// ===== 页面加载自动触发一次庆祝 =====
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    fireConfetti();
+    fireHearts();
+  }, 800);
+});
+</script>
+
+</body>
+</html>
